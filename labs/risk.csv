@@ -1,0 +1,4 @@
+id,asset,threat,likelihood,impact
+R1,wiki,unavailable,2,3
+R2,billing,unauthorized access,4,5
+R3,dns,misconfiguration,2,4

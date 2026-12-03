@@ -1,0 +1,4 @@
+case,actor,object,expected_status,actual_status
+A1,anonymous,invoice-1,401,401
+A2,owner,invoice-1,200,200
+A3,other_user,invoice-1,403,200

@@ -1,0 +1,4 @@
+id,asset,cvss,exposure,confirmed,exploited
+V1,internal wiki,9.8,internal,yes,no
+V2,web gateway,8.1,internet,yes,yes
+V3,lab,5.0,isolated,no,no

@@ -1,0 +1,4 @@
+id,category,status,impact
+F1,authorization,confirmed,cross-user invoice exposure
+F2,version banner,unverified,unknown
+F3,header,unverified,unknown

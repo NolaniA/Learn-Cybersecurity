@@ -1,0 +1,3 @@
+Browser -> [public boundary] -> Web gateway -> App -> [data boundary] -> Database
+App -> [backup boundary] -> Backup vault
+Admin laptop -> [management boundary] -> App management interface

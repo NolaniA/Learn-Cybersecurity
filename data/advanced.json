@@ -1,0 +1,572 @@
+{
+  "version": 6,
+  "checks": {
+    "CS01": {
+      "prompt": "พิมพ์ชื่อ environment ที่อนุญาต: local course server (host:port เท่านั้น)",
+      "expected": "127.0.0.1:8765",
+      "command": "cat scope.txt",
+      "mode": "fixture"
+    },
+    "CS02": {
+      "prompt": "คำนวณคะแนน risk ของ R2 (ตัวเลข)",
+      "expected": "20",
+      "command": "risk",
+      "mode": "fixture"
+    },
+    "CS03": {
+      "prompt": "จากแนวคิด process ให้พิมพ์ชื่อ identifier แบบย่อ",
+      "expected": "PID",
+      "command": "help",
+      "mode": "concept"
+    },
+    "CS04": {
+      "prompt": "หา destination IP ของ N2",
+      "expected": "192.168.30.53",
+      "command": "cat network.csv",
+      "mode": "fixture"
+    },
+    "CS05": {
+      "prompt": "HTTP status ของไฟล์ fixture ที่มีอยู่ (ตัวเลข)",
+      "expected": "200",
+      "command": "cat network.csv",
+      "mode": "concept"
+    },
+    "CS06": {
+      "prompt": "mode ที่ให้ owner อ่านและเขียนเท่านั้น (เลข octal 3 หลัก)",
+      "expected": "600",
+      "command": "help",
+      "mode": "concept"
+    },
+    "CS07": {
+      "prompt": "จำนวน event 4625 ทั้งหมด",
+      "expected": "3",
+      "command": "auth",
+      "mode": "fixture"
+    },
+    "CS08": {
+      "prompt": "ผล user -> web port 443 ตาม first-match",
+      "expected": "allow",
+      "command": "cat firewall.csv",
+      "mode": "fixture"
+    },
+    "CS09": {
+      "prompt": "จำนวน failed login ของ bob",
+      "expected": "1",
+      "command": "auth",
+      "mode": "fixture"
+    },
+    "CS10": {
+      "prompt": "จำนวนบรรทัดที่ match 4625",
+      "expected": "3",
+      "command": "cat auth.csv",
+      "mode": "fixture"
+    },
+    "CS11": {
+      "prompt": "SHA-256 ของข้อความ hello (ไม่มี newline)",
+      "expected": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+      "command": "hash",
+      "mode": "fixture"
+    },
+    "CS12": {
+      "prompt": "role ที่ contractor ควรมี",
+      "expected": "reader",
+      "command": "cat iam.csv",
+      "mode": "fixture"
+    },
+    "CS13": {
+      "prompt": "ID ของ finding ที่ยืนยันแล้ว",
+      "expected": "F1",
+      "command": "cat findings.csv",
+      "mode": "fixture"
+    },
+    "CS14": {
+      "prompt": "expected status ของ A3",
+      "expected": "403",
+      "command": "cat access.csv",
+      "mode": "fixture"
+    },
+    "CS15": {
+      "prompt": "ชื่อที่ query ตัวอย่างพบ",
+      "expected": "Alice",
+      "command": "safequery",
+      "mode": "fixture"
+    },
+    "CS16": {
+      "prompt": "ชื่อ field ที่ไม่ควรส่ง",
+      "expected": "internal_note",
+      "command": "cat api.csv",
+      "mode": "fixture"
+    },
+    "CS17": {
+      "prompt": "host ของ alice ใน log",
+      "expected": "workstation-01",
+      "command": "cat auth.csv",
+      "mode": "fixture"
+    },
+    "CS18": {
+      "prompt": "user ที่ detection rule แจ้งเตือน",
+      "expected": "alice",
+      "command": "detect",
+      "mode": "fixture"
+    },
+    "CS19": {
+      "prompt": "byte count ของ flow สูงสุด",
+      "expected": "9000",
+      "command": "flows",
+      "mode": "fixture"
+    },
+    "CS20": {
+      "prompt": "type ของ I1",
+      "expected": "indicator",
+      "command": "cat intel.csv",
+      "mode": "fixture"
+    },
+    "CS21": {
+      "prompt": "ID ของเหตุการณ์สุดท้ายตามเวลา",
+      "expected": "E3",
+      "command": "timeline",
+      "mode": "fixture"
+    },
+    "CS22": {
+      "prompt": "SHA-256 ของ incident.csv",
+      "expected": "ec7b1d0e058539eb777533e44625c3c354bd6b01bcf9cae2af64090dc159cf91",
+      "command": "evidence",
+      "mode": "fixture"
+    },
+    "CS23": {
+      "prompt": "source IP ของ alice ใน auth log",
+      "expected": "192.0.2.10",
+      "command": "cat auth.csv",
+      "mode": "fixture"
+    },
+    "CS24": {
+      "prompt": "ID ที่ internet-facing, confirmed, exploited",
+      "expected": "V2",
+      "command": "cat vulns.csv",
+      "mode": "fixture"
+    },
+    "CS25": {
+      "prompt": "action ที่ scoped policy อนุญาต",
+      "expected": "s3:GetObject",
+      "command": "cat cloud-policy.json",
+      "mode": "fixture"
+    },
+    "CS26": {
+      "prompt": "ค่า runAsNonRoot ที่ควรตั้ง (true/false)",
+      "expected": "true",
+      "command": "cat pod.yaml",
+      "mode": "fixture"
+    },
+    "CS27": {
+      "prompt": "permission ที่ควรลดจาก pipeline",
+      "expected": "write-all",
+      "command": "cat pipeline.json",
+      "mode": "fixture"
+    },
+    "CS28": {
+      "prompt": "ปลายทางหลัง data boundary",
+      "expected": "Database",
+      "command": "cat architecture.txt",
+      "mode": "fixture"
+    },
+    "CS29": {
+      "prompt": "ID ที่ไม่มี telemetry",
+      "expected": "P3",
+      "command": "cat validation.csv",
+      "mode": "fixture"
+    },
+    "CS30": {
+      "prompt": "จำนวนเวลาที่ billing restore เกิน RTO (นาที)",
+      "expected": "30",
+      "command": "cat recovery.csv",
+      "mode": "fixture"
+    },
+    "CS31": {
+      "prompt": "ID ของ finding authorization ที่ต้องนำเข้า portfolio",
+      "expected": "F1",
+      "command": "cat findings.csv",
+      "mode": "concept"
+    }
+  },
+  "tracks": [
+    {
+      "id": "appsec",
+      "title": "Application Security / Ethical Assessment",
+      "core": [
+        "CS13",
+        "CS14",
+        "CS15",
+        "CS16"
+      ],
+      "tools": "Burp Suite, Postman, OWASP, Python",
+      "tasks": [
+        {
+          "title": "Authorization matrix",
+          "body": "อ่าน access.csv เทียบ expected และ actual แล้วสร้าง test matrix สำหรับ anonymous, owner, other_user",
+          "prompt": "ID ที่ไม่ผ่าน regression",
+          "expected": "A3",
+          "command": "cat access.csv"
+        },
+        {
+          "title": "Data exposure",
+          "body": "อ่าน api.csv สร้าง response allowlist และ negative test เพื่อไม่ให้ข้อมูลภายในหลุด",
+          "prompt": "field ที่ต้องตัดออก",
+          "expected": "internal_note",
+          "command": "cat api.csv"
+        },
+        {
+          "title": "Secure query",
+          "body": "รัน safequery อธิบายการแยก SQL statement จาก parameter และออกแบบ test ชื่อที่ไม่มีในฐานข้อมูล",
+          "prompt": "ชื่อที่ query คืนมา",
+          "expected": "Alice",
+          "command": "safequery"
+        }
+      ]
+    },
+    {
+      "id": "soc",
+      "title": "SOC Analyst / Blue Team",
+      "core": [
+        "CS17",
+        "CS18",
+        "CS19",
+        "CS20"
+      ],
+      "tools": "Wazuh, Sigma, Wireshark, Python",
+      "tasks": [
+        {
+          "title": "Authentication triage",
+          "body": "วิเคราะห์จำนวน login failures ต่อ user จัด priority โดยยังไม่สรุป compromise",
+          "prompt": "จำนวน failure ของ alice",
+          "expected": "2",
+          "command": "auth"
+        },
+        {
+          "title": "Detection tuning",
+          "body": "รัน detect ตรวจ threshold และเสนอ positive/negative test",
+          "prompt": "ชื่อ user ที่ alert",
+          "expected": "alice",
+          "command": "detect"
+        },
+        {
+          "title": "Network telemetry",
+          "body": "จัดอันดับ byte count แล้วอธิบายว่า volume สูงเพียงอย่างเดียวไม่ยืนยันภัย",
+          "prompt": "flow ID อันดับแรก",
+          "expected": "N3",
+          "command": "flows"
+        }
+      ]
+    },
+    {
+      "id": "dfir",
+      "title": "Digital Forensics & Incident Response",
+      "core": [
+        "CS21",
+        "CS22",
+        "CS23",
+        "CS24"
+      ],
+      "tools": "Hash tools, Python, Wireshark",
+      "tasks": [
+        {
+          "title": "Timeline",
+          "body": "เรียงเหตุการณ์ UTC และบันทึกข้อเท็จจริงแยกจากสมมติฐาน",
+          "prompt": "event ID แรก",
+          "expected": "E1",
+          "command": "timeline"
+        },
+        {
+          "title": "Evidence integrity",
+          "body": "ตรวจ SHA-256 ของ incident.csv เก็บค่าและอธิบาย chain of custody",
+          "prompt": "SHA-256 ของ fixture",
+          "expected": "ec7b1d0e058539eb777533e44625c3c354bd6b01bcf9cae2af64090dc159cf91",
+          "command": "evidence"
+        },
+        {
+          "title": "Correlation",
+          "body": "อ่าน auth log เพื่อระบุ host ที่ต้องตรวจเพิ่ม พร้อมเขียนข้อจำกัดของหลักฐาน",
+          "prompt": "host ของ alice",
+          "expected": "workstation-01",
+          "command": "cat auth.csv"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud Security / DevSecOps",
+      "core": [
+        "CS25",
+        "CS26",
+        "CS27"
+      ],
+      "tools": "Docker, Kubernetes, IAM, GitHub Actions",
+      "tasks": [
+        {
+          "title": "IAM least privilege",
+          "body": "อ่าน scoped policy เขียนข้อเสนอจำกัด resource และ action",
+          "prompt": "action ที่อนุญาต",
+          "expected": "s3:GetObject",
+          "command": "cat cloud-policy.json"
+        },
+        {
+          "title": "Container hardening",
+          "body": "ตรวจ manifest จำลอง เขียน securityContext ที่ไม่ privileged",
+          "prompt": "ค่า privileged ที่ควรตั้ง",
+          "expected": "false",
+          "command": "cat pod.yaml"
+        },
+        {
+          "title": "CI/CD guardrail",
+          "body": "ตรวจ pipeline และเสนอ required checks, read-only permissions",
+          "prompt": "permission เดิมที่เสี่ยง",
+          "expected": "write-all",
+          "command": "cat pipeline.json"
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "title": "Security Architecture / GRC / Purple Team",
+      "core": [
+        "CS28",
+        "CS29",
+        "CS30",
+        "CS31"
+      ],
+      "tools": "DFD, Risk register, ATT&CK, validation matrix",
+      "tasks": [
+        {
+          "title": "Threat modeling",
+          "body": "วาด trust boundaries และระบุ data store ที่ต้องคุ้มครอง",
+          "prompt": "ปลายทางหลัง data boundary",
+          "expected": "Database",
+          "command": "cat architecture.txt"
+        },
+        {
+          "title": "Control validation",
+          "body": "ตรวจ expected กับ observed แยก control failure จาก telemetry gap",
+          "prompt": "ID ที่ไม่มี telemetry",
+          "expected": "P3",
+          "command": "cat validation.csv"
+        },
+        {
+          "title": "Business resilience",
+          "body": "คำนวณ data loss ของ billing ที่เกิน RPO และเสนอ recovery exercise",
+          "prompt": "จำนวนที่เกิน RPO (นาที)",
+          "expected": "15",
+          "command": "cat recovery.csv"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Suspicious login",
+      "brief": "Synthetic SOC ticket: repeated failures followed by a successful login. ไม่มีหลักฐานยืนยัน account takeover",
+      "command": "cat auth.csv",
+      "stages": [
+        {
+          "title": "Triage",
+          "body": "ตรวจผู้ใช้และเหตุการณ์ก่อนหลัง",
+          "question": "ผู้ใช้ใดควรตรวจสอบเป็นอันดับแรก",
+          "options": [
+            "bob",
+            "alice",
+            "ไม่มีใคร"
+          ],
+          "answer": 1,
+          "explanation": "alice มี failure ต่อเนื่องก่อน success"
+        },
+        {
+          "title": "Investigation",
+          "body": "แยก hypothesis กับข้อเท็จจริง",
+          "question": "หลักฐานนี้ยืนยัน account takeover แล้วหรือไม่",
+          "options": [
+            "ยืนยันแล้ว",
+            "ไม่ยืนยัน ต้องตรวจ session และ MFA เพิ่ม",
+            "ยืนยันว่าไม่เกิดเหตุ"
+          ],
+          "answer": 1,
+          "explanation": "ยังต้องมีหลักฐานเพิ่มเติม"
+        },
+        {
+          "title": "Response",
+          "body": "เลือก containment ตาม risk และรักษาหลักฐาน",
+          "question": "ขั้นตอนเหมาะสมที่สุด",
+          "options": [
+            "ลบ log",
+            "เปิด ticket เก็บ log ตรวจ session และประสาน owner",
+            "ปิดระบบทั้งหมดทันที"
+          ],
+          "answer": 1,
+          "explanation": "เก็บหลักฐานและประสานผู้รับผิดชอบ"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "API authorization regression",
+      "brief": "Synthetic AppSec ticket: มี response ที่ผิดจาก access matrix",
+      "command": "cat access.csv",
+      "stages": [
+        {
+          "title": "Triage",
+          "body": "เปรียบเทียบ expected/actual",
+          "question": "case ที่ผิดคืออะไร",
+          "options": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "answer": 2,
+          "explanation": "A3 ได้ 200 แทน 403"
+        },
+        {
+          "title": "Investigation",
+          "body": "ประเมิน control",
+          "question": "root cause ที่ต้องตรวจคืออะไร",
+          "options": [
+            "object-level authorization",
+            "DNS cache",
+            "disk capacity"
+          ],
+          "answer": 0,
+          "explanation": "ต้องตรวจสิทธิ์ระดับ object ฝั่ง server"
+        },
+        {
+          "title": "Response",
+          "body": "กำหนด retest",
+          "question": "ผลที่คาดสำหรับ other_user",
+          "options": [
+            "200",
+            "403",
+            "500"
+          ],
+          "answer": 1,
+          "explanation": "ผู้ใช้ที่ไม่ใช่เจ้าของต้องถูกปฏิเสธ"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Detection visibility gap",
+      "brief": "Synthetic SOC ticket: validation case ไม่มี authentication telemetry",
+      "command": "cat validation.csv",
+      "stages": [
+        {
+          "title": "Triage",
+          "body": "ตรวจ validation matrix",
+          "question": "case ที่เกิด visibility gap",
+          "options": [
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "answer": 2,
+          "explanation": "P3 ไม่มี telemetry"
+        },
+        {
+          "title": "Investigation",
+          "body": "แยก alert failure จาก logging failure",
+          "question": "ควรตรวจอะไรก่อน",
+          "options": [
+            "log pipeline และ ingestion",
+            "เปลี่ยนรหัสผ่านทุกคน",
+            "ลบ rule ทั้งหมด"
+          ],
+          "answer": 0,
+          "explanation": "ตรวจเส้นทางข้อมูลก่อนสรุปว่า detection rule ไม่ทำงาน"
+        },
+        {
+          "title": "Response",
+          "body": "ยืนยันการแก้ไข",
+          "question": "วิธีปิด ticket",
+          "options": [
+            "ดูว่า service started เท่านั้น",
+            "ทดสอบ positive/negative และตรวจ telemetry end-to-end",
+            "ปิดโดยไม่ retest"
+          ],
+          "answer": 1,
+          "explanation": "ต้องตรวจทั้งข้อมูลและ detection outcome"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Recovery SLA breach",
+      "brief": "Synthetic incident: restore exercise billing เกินเป้าหมาย",
+      "command": "cat recovery.csv",
+      "stages": [
+        {
+          "title": "Triage",
+          "body": "ตรวจ RTO และ RPO",
+          "question": "ระบบที่ผิดทั้งสองเป้าหมาย",
+          "options": [
+            "wiki",
+            "billing",
+            "dns"
+          ],
+          "answer": 1,
+          "explanation": "billing restore 90>60 และ loss 30>15"
+        },
+        {
+          "title": "Investigation",
+          "body": "คำนวณผลกระทบ",
+          "question": "เวลา restore เกิน RTO เท่าใด",
+          "options": [
+            "15 นาที",
+            "30 นาที",
+            "90 นาที"
+          ],
+          "answer": 1,
+          "explanation": "90-60=30"
+        },
+        {
+          "title": "Response",
+          "body": "ปรับ resilience",
+          "question": "การดำเนินงานที่เหมาะสม",
+          "options": [
+            "แก้ตัวเลขเป้าหมายย้อนหลัง",
+            "จัด recovery test และปรับ backup/restore พร้อม owner",
+            "ลบ backup เก่าโดยไม่ตรวจ"
+          ],
+          "answer": 1,
+          "explanation": "แก้กระบวนการและทดสอบซ้ำ"
+        }
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "id": "scope",
+      "title": "Scope & risk register",
+      "criteria": "ขอบเขตชัดเจน มี risk IDs และ control ที่สอดคล้อง"
+    },
+    {
+      "id": "architecture",
+      "title": "Threat model / DFD",
+      "criteria": "ระบุ asset, trust boundaries, threats และ mitigation"
+    },
+    {
+      "id": "appsec",
+      "title": "Finding & regression tests",
+      "criteria": "ระบุ expected/actual, root cause hypothesis, fix และ retest"
+    },
+    {
+      "id": "soc",
+      "title": "Detection & incident timeline",
+      "criteria": "เวลา UTC, evidence IDs, positive/negative test และ telemetry gap"
+    },
+    {
+      "id": "recovery",
+      "title": "Containment & recovery plan",
+      "criteria": "มี owner, RTO/RPO, rollback และเงื่อนไขปิด incident"
+    },
+    {
+      "id": "executive",
+      "title": "Executive summary",
+      "criteria": "สรุปผลกระทบ ความไม่แน่นอน และข้อเสนอเรียง priority"
+    }
+  ]
+}

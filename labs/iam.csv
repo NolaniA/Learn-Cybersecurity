@@ -1,0 +1,4 @@
+user,role,required_role
+employee,reader,reader
+contractor,admin,reader
+service,writer,writer

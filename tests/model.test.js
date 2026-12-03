@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');const M=require('../model.js');const course=require('../data/course.json');
+const p=M.fresh(), all=M.flat(course);assert.equal(all.length,93);assert.equal(M.stats(course,p).percent,0);assert.equal(M.canOpen(course,p,all[1].lesson,all[1].i),false);
+assert.equal(M.submit(course,p,all[0].lesson,0,(all[0].step.answer+1)%3).ok,false);
+for(const x of all){assert.equal(M.canOpen(course,p,x.lesson,x.i),true);if(x.step.kind==='lab')assert.equal(M.submit(course,p,x.lesson,x.i,x.step.answer,'').ok,false);assert.equal(M.submit(course,p,x.lesson,x.i,x.step.answer,'synthetic lab evidence').ok,true);}
+assert.equal(M.stats(course,p).percent,100);assert.equal(M.stats(course,p).lessons,31);assert.deepEqual(M.normalize(course,JSON.parse(JSON.stringify(p))),p);assert.equal(M.stats(course,M.normalize(course,{version:1,done:{[all[2].key]:true}})).n,0);assert.throws(()=>M.normalize(course,{version:2,done:{}}));console.log('PASS: step locking, wrong answers, lab evidence, completion, export/import normalization');

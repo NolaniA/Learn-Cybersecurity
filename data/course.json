@@ -1,0 +1,1503 @@
+{
+  "version": 1,
+  "phases": [
+    "IT & Security Foundations",
+    "Networking & System Security",
+    "Programming & Cryptography",
+    "Ethical Hacking & Web Security",
+    "Blue Team & SOC",
+    "Digital Forensics & Incident Response",
+    "Cloud Security & DevSecOps",
+    "Advanced & Expert Track"
+  ],
+  "lessons": [
+    {
+      "id": "CS01",
+      "phase": 0,
+      "title": "Cybersecurity และขอบเขตงาน",
+      "tools": "Text editor",
+      "reference": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center",
+      "steps": [
+        {
+          "title": "CIA Triad",
+          "content": "Confidentiality คือการจำกัดการเข้าถึงข้อมูล Integrity คือความถูกต้องไม่ถูกเปลี่ยนโดยไม่ได้รับอนุญาต Availability คือการเข้าถึงบริการได้เมื่อจำเป็น ตัวอย่างข้อมูลเงินเดือนรั่วกระทบ C ส่วนยอดเงินถูกแก้กระทบ I และระบบล่มกระทบ A",
+          "question": "ยอดเงินถูกแก้โดยไม่ได้รับอนุญาตกระทบอะไรโดยตรง",
+          "options": [
+            "Confidentiality",
+            "Availability",
+            "Integrity"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Integrity — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "จริยธรรมและขอบเขต",
+          "content": "การทดสอบต้องได้รับอนุญาตเป็นลายลักษณ์อักษร ระบุระบบ ช่วงเวลา วิธีที่อนุญาต ผู้ติดต่อ และเงื่อนไขหยุดทดสอบ ความสามารถเข้าถึงระบบไม่เท่ากับการได้รับอนุญาต",
+          "question": "ก่อนทดสอบระบบบริษัทต้องมีอะไร",
+          "options": [
+            "เพียง IP address",
+            "ขอบเขตและการอนุญาต",
+            "เพียงบัญชีผู้ใช้"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ขอบเขตและการอนุญาต — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/scope.txt อ่านขอบเขต และเขียนรายการสิ่งที่ทำได้และไม่ได้ 3 ข้อพร้อมเหตุผล",
+          "question": "ระบบ production อยู่ในขอบเขตหรือไม่",
+          "options": [
+            "อยู่ถ้าระบบตอบสนอง",
+            "อยู่ทั้งหมด",
+            "ไม่อยู่"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: ไม่อยู่ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS02",
+      "phase": 0,
+      "title": "Asset, threat และ risk",
+      "tools": "Text editor, spreadsheet",
+      "reference": "https://www.nist.gov/cyberframework",
+      "steps": [
+        {
+          "title": "องค์ประกอบความเสี่ยง",
+          "content": "Asset คือสิ่งมีค่า Threat คือสิ่งที่อาจสร้างความเสียหาย Vulnerability คือจุดอ่อน Risk คือความไม่แน่นอนและผลกระทบที่อาจเกิดขึ้น การจัดอันดับแบบง่ายใช้ likelihood คูณ impact แต่ไม่ใช่ค่าความเสียหายจริง",
+          "question": "ซอฟต์แวร์ที่ไม่ได้อัปเดตเป็นตัวอย่างของอะไร",
+          "options": [
+            "Vulnerability",
+            "Asset",
+            "Impact"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Vulnerability — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "การควบคุม",
+          "content": "Preventive ลดโอกาสเกิด Detective ช่วยค้นพบ Corrective ช่วยแก้ไข ควรมีหลายชั้นและกำหนดเจ้าของความเสี่ยง",
+          "question": "ระบบแจ้งเตือน login ผิดปกติเป็น control ชนิดใด",
+          "options": [
+            "Detective",
+            "Corrective",
+            "Asset"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Detective — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/risk.csv คำนวณ likelihood × impact ทุกแถว จัดอันดับและเสนอ control สำหรับรายการสูงสุด",
+          "question": "ความเสี่ยงใดได้คะแนนสูงสุด",
+          "options": [
+            "R1",
+            "R3",
+            "R2"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: R2 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS03",
+      "phase": 0,
+      "title": "ระบบปฏิบัติการและ virtualization",
+      "tools": "Windows, Ubuntu, VirtualBox หรือ WSL",
+      "reference": "https://ubuntu.com/tutorials",
+      "steps": [
+        {
+          "title": "Process และ privilege",
+          "content": "Kernel จัดการทรัพยากรและสิทธิ์ Process มี PID และบริบทผู้ใช้ การรันทุกอย่างด้วย admin ทำให้ผลกระทบกว้างขึ้น ควรใช้สิทธิ์ต่ำสุด",
+          "question": "แนวคิดที่ให้สิทธิ์เท่าที่จำเป็นคืออะไร",
+          "options": [
+            "Full control",
+            "Least privilege",
+            "Shared admin"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Least privilege — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "VM และ snapshot",
+          "content": "VM แยก guest OS จาก host ในระดับหนึ่ง snapshot ใช้ย้อนสภาพได้แต่ไม่ใช่ backup อิสระ Container แชร์ kernel กับ host ตามสถาปัตยกรรมทั่วไป",
+          "question": "สิ่งใดใช้ย้อนสภาพ VM ก่อนทดลอง",
+          "options": [
+            "Firewall rule",
+            "DNS",
+            "Snapshot"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Snapshot — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด Ubuntu VM หรือ WSL รัน whoami และ ps -e ใน Linux หรือ whoami และ Get-Process ใน PowerShell จดผู้ใช้และ PID สองรายการ โดยไม่แก้ไขระบบ",
+          "question": "PID ใช้ระบุอะไร",
+          "options": [
+            "Network subnet",
+            "Password",
+            "Process"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: Process — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS04",
+      "phase": 1,
+      "title": "TCP/IP และ subnet",
+      "tools": "Wireshark, ipconfig, ip",
+      "reference": "https://www.wireshark.org/docs/",
+      "steps": [
+        {
+          "title": "การส่งข้อมูล",
+          "content": "IP ระบุที่อยู่เชิงตรรกะ TCP ให้การส่งข้อมูลแบบมีการยืนยันและเรียงลำดับ UDP ไม่รับประกันการส่งถึง แอปเลือกตามความต้องการ TCP handshake ปกติมี SYN SYN-ACK ACK",
+          "question": "โปรโตคอลใดมีการเชื่อมต่อแบบ handshake",
+          "options": [
+            "ARP",
+            "UDP",
+            "TCP"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: TCP — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Subnet และ gateway",
+          "content": "CIDR /24 มี 256 ที่อยู่ IPv4 โดยเครือข่ายแบบทั่วไปมี host ใช้ได้ 254 ที่อยู่ Gateway ส่งต่อไปยังเครือข่ายอื่น DNS แปลงชื่อเป็นข้อมูล เช่น IP",
+          "question": "192.168.10.0/24 มี host ใช้ได้ตามปกติกี่ที่อยู่",
+          "options": [
+            "254",
+            "256",
+            "128"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: 254 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/network.csv แยก subnet ของ client และ server ตรวจค่า destination port แล้วเขียนเส้นทาง client ไป web server",
+          "question": "web server ใน fixture ใช้ port ใด",
+          "options": [
+            "22",
+            "53",
+            "443"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: 443 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS05",
+      "phase": 1,
+      "title": "DNS, HTTP และ TLS",
+      "tools": "Python, curl, browser DevTools",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "steps": [
+        {
+          "title": "DNS และ HTTP",
+          "content": "DNS แปลงชื่อเป็นข้อมูลปลายทาง HTTP มี method status header และ body เช่น 200 สำเร็จ 404 ไม่พบ 403 ถูกปฏิเสธ ส่วน 401 เกี่ยวกับการยืนยันตัวตนที่ขาดหรือไม่ถูกต้อง",
+          "question": "HTTP 403 สื่อถึงอะไร",
+          "options": [
+            "ถูกปฏิเสธการเข้าถึง",
+            "ไม่พบเสมอ",
+            "สำเร็จ"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ถูกปฏิเสธการเข้าถึง — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "TLS",
+          "content": "HTTPS ใช้ TLS เพื่อปกป้องข้อมูลระหว่างส่งและยืนยันปลายทางด้วย certificate ตามเงื่อนไข การมี HTTPS ไม่รับประกันว่าแอปปลอดช่องโหว่",
+          "question": "HTTPS ป้องกันช่องโหว่ใน logic แอปทั้งหมดหรือไม่",
+          "options": [
+            "ไม่",
+            "เฉพาะเมื่อใช้ port 443",
+            "ใช่"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ไม่ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "ขณะเปิดคอร์ส เปิด terminal รัน curl -i http://127.0.0.1:8765/labs/network.csv (PowerShell ใช้ curl.exe) และตรวจ status กับ Content-Type นี่คือ HTTP เฉพาะเครื่อง",
+          "question": "เมื่อไฟล์มีอยู่และอ่านได้ คาดว่า status คือ",
+          "options": [
+            "403",
+            "200",
+            "500"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: 200 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS06",
+      "phase": 1,
+      "title": "Linux security",
+      "tools": "Bash, chmod, stat",
+      "reference": "https://ubuntu.com/server/docs",
+      "steps": [
+        {
+          "title": "Permission",
+          "content": "Linux แยก owner group other และสิทธิ์ r w x เช่น 600 อนุญาต owner อ่านเขียนเท่านั้น directory ต้องมี x เพื่อเข้าถึงรายการภายในตามสิทธิ์",
+          "question": "ไฟล์ permission 600 ให้สิทธิ์ใคร",
+          "options": [
+            "owner อ่านเขียน",
+            "ทุกคนอ่านเขียน",
+            "group execute"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: owner อ่านเขียน — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Logs และ services",
+          "content": "ใช้ journalctl อ่าน log บนระบบ systemd และ ss ดู socket การเปิด service ที่ไม่จำเป็นเพิ่ม attack surface ไม่ควรแก้ permission แบบ 777 เพื่อแก้ปัญหาทั่วไป",
+          "question": "วิธีลด attack surface ที่เหมาะสม",
+          "options": [
+            "ตั้งทุกไฟล์เป็น 777",
+            "เปิดทุก port",
+            "ปิด service ที่ไม่จำเป็นตาม change control"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ปิด service ที่ไม่จำเป็นตาม change control — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "ใน Linux สร้างไฟล์ทดลองด้วย mktemp แล้ว chmod 600 ตาม path ที่ได้ ใช้ stat ตรวจ mode และลบเฉพาะไฟล์ทดลอง จด permission ก่อนและหลัง",
+          "question": "mode ที่คาดหลัง chmod คือ",
+          "options": [
+            "600",
+            "644",
+            "777"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: 600 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS07",
+      "phase": 1,
+      "title": "Windows security",
+      "tools": "PowerShell, Event Viewer",
+      "reference": "https://learn.microsoft.com/en-us/windows/security/",
+      "steps": [
+        {
+          "title": "Identity และ event",
+          "content": "Windows ใช้ SID ระบุ security principal และ ACL ควบคุมสิทธิ์ Security Event Log บันทึกเหตุการณ์ตาม audit policy เช่น 4624 login สำเร็จ และ 4625 login ล้มเหลว",
+          "question": "event 4625 หมายถึงอะไร",
+          "options": [
+            "เครื่องปิด",
+            "Login สำเร็จ",
+            "Login ล้มเหลว"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Login ล้มเหลว — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hardening",
+          "content": "ใช้ standard user เปิด firewall อัปเดตระบบ และกำหนด audit policy ตามความเสี่ยง ไม่ควรปิดการป้องกันเพื่อความสะดวก การแก้ไขระบบองค์กรต้องผ่าน change control",
+          "question": "บัญชีทำงานทั่วไปควรเป็นแบบใด",
+          "options": [
+            "Shared root",
+            "Domain admin",
+            "Standard user"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Standard user — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/auth.csv ซึ่งเป็น log จำลอง นับ event 4625 และแยกจาก 4624; หากใช้ Windows ลอง Get-Process แบบอ่านอย่างเดียว",
+          "question": "มี 4625 กี่รายการใน fixture",
+          "options": [
+            "3",
+            "4",
+            "1"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: 3 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS08",
+      "phase": 1,
+      "title": "Firewall และ segmentation",
+      "tools": "Text editor, Wireshark",
+      "reference": "https://www.cisa.gov/resources-tools",
+      "steps": [
+        {
+          "title": "Traffic policy",
+          "content": "Firewall กำหนด allow/deny ตาม direction address port และ protocol Stateful firewall ติดตามสถานะการเชื่อมต่อ Default deny ลดการเปิดโดยไม่ตั้งใจแต่ต้องกำหนดข้อยกเว้นที่จำเป็น",
+          "question": "default deny มีความหมายอะไร",
+          "options": [
+            "ปิด log",
+            "ปฏิเสธถ้าไม่มี rule อนุญาต",
+            "อนุญาตทุกอย่าง"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ปฏิเสธถ้าไม่มี rule อนุญาต — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Network zones",
+          "content": "แยก user server management และ guest zones จำกัด traffic ข้าม zone ตามงานที่ต้องใช้ ลด blast radius และบันทึกเหตุการณ์ที่สำคัญ",
+          "question": "ควรอนุญาต guest เข้าถึง management zone อย่างไร",
+          "options": [
+            "ปฏิเสธโดยปริยาย",
+            "เปิด SMB ทุกเครื่อง",
+            "เปิดทุก port"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ปฏิเสธโดยปริยาย — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/firewall.csv ซึ่งใช้ first-match จากบนลงล่าง ตรวจ guest ไป management และ user ไป web ที่ 443 เขียน expected result",
+          "question": "guest ไป management ที่ 22 ได้ผลอะไร",
+          "options": [
+            "redirect",
+            "allow",
+            "deny"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: deny — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS09",
+      "phase": 2,
+      "title": "Python สำหรับงาน security",
+      "tools": "Python 3, csv",
+      "reference": "https://docs.python.org/3/library/csv.html",
+      "steps": [
+        {
+          "title": "Data parsing",
+          "content": "อ่าน CSV ด้วย csv.DictReader เพื่อใช้ชื่อคอลัมน์ หลีกเลี่ยง eval กับข้อมูลที่ไม่ได้เชื่อถือ แปลงชนิดตัวเลขและตรวจข้อมูลที่ขาดก่อนวิเคราะห์",
+          "question": "เครื่องมือใดเหมาะกับการอ่าน CSV",
+          "options": [
+            "csv.DictReader",
+            "eval",
+            "exec"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: csv.DictReader — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Automation ที่ตรวจสอบได้",
+          "content": "แยก input processing output ให้ทดสอบซ้ำได้ จัดการ exception และไม่ฝัง secrets ใน source code เขียน test จากผลที่คาดไว้",
+          "question": "ควรจัดเก็บ secret ใน source code หรือไม่",
+          "options": [
+            "ไม่ควร",
+            "ควรใส่ README",
+            "ควรเสมอ"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ไม่ควร — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "รัน python labs/analyze.py auth จาก root โปรเจกต์ เปิดโค้ดดูวิธีนับ event และเพิ่ม test case ด้วยข้อมูลจำลองของตัวเอง",
+          "question": "ผล failed login ของ alice คือเท่าไร",
+          "options": [
+            "2",
+            "3",
+            "1"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: 2 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS10",
+      "phase": 2,
+      "title": "Bash และ PowerShell automation",
+      "tools": "Bash, PowerShell",
+      "reference": "https://learn.microsoft.com/en-us/powershell/",
+      "steps": [
+        {
+          "title": "Pipeline",
+          "content": "Pipeline ส่งผลจากคำสั่งหนึ่งไปอีกคำสั่ง ใน Bash มักส่ง text stream ส่วน PowerShell ส่ง object จึงควรกรอง properties อย่างเหมาะสม",
+          "question": "PowerShell pipeline โดยทั่วไปส่งอะไร",
+          "options": [
+            "เฉพาะภาพ",
+            "Objects",
+            "เฉพาะ IP"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Objects — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Safe scripting",
+          "content": "ตรวจ input ใช้ quoted path และจำกัดสิทธิ์ หลีกเลี่ยงการนำข้อมูลจาก log ไปประมวลเป็นคำสั่ง ทดสอบแบบ read-only ก่อนใช้กับระบบจริง",
+          "question": "ควรเริ่ม automation ที่เปลี่ยนระบบอย่างไร",
+          "options": [
+            "รัน production ทันที",
+            "ทดสอบกับ fixture และ read-only ก่อน",
+            "ปิด audit log"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ทดสอบกับ fixture และ read-only ก่อน — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "Bash ใช้ grep 4625 labs/auth.csv หรือ PowerShell ใช้ Import-Csv labs/auth.csv แล้ว Where-Object {$_.event_id -eq 4625} จดจำนวนแถว",
+          "question": "จำนวนแถวที่ตรงคือ",
+          "options": [
+            "2",
+            "5",
+            "3"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: 3 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS11",
+      "phase": 2,
+      "title": "Hashing, encryption และ password",
+      "tools": "Python hashlib, OpenSSL (optional)",
+      "reference": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "steps": [
+        {
+          "title": "Hash เทียบกับ encryption",
+          "content": "Hash เป็น digest แบบทางเดียวโดยออกแบบให้ยากต่อการย้อนกลับ Encryption มี key สำหรับถอดรหัส ใช้ hash ตรวจ integrity แต่ hash อย่างเดียวไม่พิสูจน์ผู้ส่งถ้าไม่มีแหล่งอ้างอิงที่เชื่อถือได้",
+          "question": "สิ่งใดออกแบบให้ถอดกลับได้ด้วย key",
+          "options": [
+            "Hashing",
+            "Encryption",
+            "Checksum อย่างเดียว"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Encryption — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Password storage",
+          "content": "เก็บ password ด้วย password hashing ที่เหมาะสม เช่น Argon2id พร้อม salt ไม่ซ้ำ ไม่เก็บ plaintext หรือ SHA-256 ตรง ๆ เป็น password verifier",
+          "question": "วิธีที่เหมาะกับ password storage",
+          "options": [
+            "Argon2id พร้อม salt",
+            "Plaintext",
+            "Base64"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Argon2id พร้อม salt — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "รัน python labs/analyze.py hash แล้วดู digest ของ hello และ Hello เปรียบเทียบความแตกต่าง",
+          "question": "เมื่อเปลี่ยนตัวพิมพ์ digest ควรเป็นอย่างไร",
+          "options": [
+            "เป็น plaintext",
+            "ต่างกัน",
+            "เหมือนเสมอ"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: ต่างกัน — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS12",
+      "phase": 2,
+      "title": "Identity, MFA และ access control",
+      "tools": "Text editor",
+      "reference": "https://pages.nist.gov/800-63-4/",
+      "steps": [
+        {
+          "title": "Authentication vs authorization",
+          "content": "Authentication ตอบว่าเป็นใคร Authorization ตอบว่าทำอะไรได้ ต้องตรวจสิทธิ์ทุกคำขอที่เข้าถึงทรัพยากร ไม่พึ่งการซ่อนปุ่มใน UI",
+          "question": "ตรวจว่า user อ่าน invoice นี้ได้หรือไม่คืออะไร",
+          "options": [
+            "Encryption",
+            "Authorization",
+            "Authentication"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Authorization — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "MFA และ lifecycle",
+          "content": "MFA ใช้ปัจจัยมากกว่าหนึ่งชนิด การใช้ password สองชุดยังเป็นปัจจัยชนิดเดียวกัน ต้องมีกระบวนการ joiner mover leaver และทบทวนสิทธิ์",
+          "question": "ตัวอย่าง MFA ที่ใช้ปัจจัยต่างชนิด",
+          "options": [
+            "PIN สองชุด",
+            "Password สองชุด",
+            "Password และ security key"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Password และ security key — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/iam.csv ตรวจสิทธิ์เกินจำเป็นของบัญชี contractor และเขียนคำขอ revoke พร้อมเหตุผล",
+          "question": "contractor มี role ที่ไม่เหมาะสมใด",
+          "options": [
+            "admin",
+            "reader",
+            "guest"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: admin — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS13",
+      "phase": 3,
+      "title": "Security assessment methodology",
+      "tools": "Text editor, OWASP WSTG",
+      "reference": "https://owasp.org/www-project-web-security-testing-guide/",
+      "steps": [
+        {
+          "title": "การประเมินแบบมีขอบเขต",
+          "content": "กำหนด assets และ rules of engagement ก่อนตรวจสอบ บันทึกหลักฐานขั้นต่ำ ทำซ้ำได้และไม่เปิดเผยข้อมูลส่วนบุคคล แยก finding ที่ยืนยันแล้วจากสมมติฐาน",
+          "question": "เมื่อพบระบบนอก scope ควรทำอะไร",
+          "options": [
+            "หยุดและขออนุญาตเพิ่ม",
+            "ตรวจต่อทันที",
+            "ขยาย scope เอง"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: หยุดและขออนุญาตเพิ่ม — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "การจัดลำดับ finding",
+          "content": "ประเมินผลกระทบและความเป็นไปได้ รวมความสำคัญของ asset และ control ที่มี รายงานควรมี evidence impact remediation และ retest",
+          "question": "scanner alert เพียงอย่างเดียวถือเป็น finding ที่ยืนยันแล้วหรือไม่",
+          "options": [
+            "ไม่เสมอ",
+            "ใช่ทุกครั้ง",
+            "ไม่ต้องตรวจหลักฐาน"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ไม่เสมอ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/findings.csv เลือกรายการ confirmed และเสนอวิธีแก้กับ retest ที่ตรวจสิทธิ์โดยไม่ใช้ระบบจริง",
+          "question": "finding ใดยืนยันแล้วและกระทบ authorization",
+          "options": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: F1 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS14",
+      "phase": 3,
+      "title": "Web security: access control",
+      "tools": "Browser DevTools, PortSwigger Academy",
+      "reference": "https://portswigger.net/web-security/access-control",
+      "steps": [
+        {
+          "title": "Object authorization",
+          "content": "ผู้ใช้ที่ login แล้วไม่จำเป็นต้องมีสิทธิ์กับทุก object เช่น invoice ของผู้อื่น ฝั่ง server ต้องตรวจ ownership หรือ policy ตาม object ที่ขอ",
+          "question": "การซ่อนปุ่มใน UI เพียงพอหรือไม่",
+          "options": [
+            "ไม่เพียงพอ",
+            "เพียงพอ",
+            "เพียงพอถ้าใช้ HTTPS"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ไม่เพียงพอ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Secure testing",
+          "content": "สร้าง test matrix ระหว่าง anonymous user owner other user และ admin กำหนด expected status และตรวจว่า response ไม่เปิดเผยข้อมูลที่ไม่จำเป็น",
+          "question": "ผู้ใช้ทั่วไปขอข้อมูลของผู้อื่นโดยไม่มีสิทธิ์ควรได้อะไร",
+          "options": [
+            "ปฏิเสธโดยไม่คืนข้อมูล",
+            "คืนข้อมูลถ้า login",
+            "คืนทั้งหมด"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ปฏิเสธโดยไม่คืนข้อมูล — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/access.csv วิเคราะห์ expected เทียบ actual แล้วระบุกรณีที่ต้องแก้ เพิ่ม regression case สำหรับ anonymous และ owner",
+          "question": "กรณีใดเป็น access control regression",
+          "options": [
+            "A2",
+            "A1",
+            "A3"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: A3 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS15",
+      "phase": 3,
+      "title": "Web security: input handling",
+      "tools": "Python, OWASP resources",
+      "reference": "https://cheatsheetseries.owasp.org/",
+      "steps": [
+        {
+          "title": "Untrusted input",
+          "content": "ข้อมูลจาก request ไม่ใช่คำสั่ง SQL หรือ HTML โดยอัตโนมัติ ใช้ parameterized query และ output encoding ตาม context ไม่ควรใช้การ blacklist ตัวอักษรเป็นมาตรการหลัก",
+          "question": "วิธีแยกข้อมูลจาก SQL statement ที่เหมาะสม",
+          "options": [
+            "ซ่อน error อย่างเดียว",
+            "Parameterized query",
+            "ต่อ string โดยตรง"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Parameterized query — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Validation และ encoding",
+          "content": "Validation ตรวจรูปแบบหรือขอบเขตข้อมูล Encoding ทำให้การแสดงข้อมูลปลอดภัยตาม context ทั้งสองทำงานต่างกัน และควรใช้ framework ที่ตั้งค่าปลอดภัย",
+          "question": "การแสดง input เป็น text ใน HTML ควรทำอะไร",
+          "options": [
+            "ปิด TLS",
+            "เก็บ input เป็น admin",
+            "Context-aware output encoding"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Context-aware output encoding — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "รัน python labs/analyze.py safequery เพื่อค้นหาข้อมูลใน SQLite memory ที่ใช้ parameterized query เปิดโค้ดอธิบายตำแหน่ง placeholder และเพิ่ม test สำหรับชื่อที่ไม่มีอยู่",
+          "question": "คำค้นตัวอย่างพบกี่แถว",
+          "options": [
+            "1",
+            "0",
+            "3"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: 1 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS16",
+      "phase": 3,
+      "title": "API security และ session",
+      "tools": "Browser DevTools, Postman (optional)",
+      "reference": "https://owasp.org/www-project-api-security/",
+      "steps": [
+        {
+          "title": "API contract",
+          "content": "API ต้องตรวจ authentication authorization schema และ rate limit ที่เหมาะสม จำกัดข้อมูลที่ตอบกลับ ป้องกัน object-level authorization failure และ mass assignment",
+          "question": "ควรตรวจสิทธิ์ object ที่ใด",
+          "options": [
+            "Server",
+            "เฉพาะ UI",
+            "เฉพาะ README"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Server — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Session และ token",
+          "content": "Token มีอายุและ scope จำกัด ต้องตรวจ signature issuer audience และ expiration ตามชนิด token หลีกเลี่ยงบันทึก token จริงใน log",
+          "question": "ข้อมูลใดไม่ควรอยู่ใน log",
+          "options": [
+            "HTTP status",
+            "Access token จริง",
+            "Request ID"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Access token จริง — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/api.csv ตรวจว่า response มี field เกินสิทธิ์หรือไม่และเสนอ allowlist สำหรับ response ของ user ปกติ",
+          "question": "field ใดไม่ควรส่งให้ user ปกติในตัวอย่าง",
+          "options": [
+            "internal_note",
+            "display_name",
+            "id"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: internal_note — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS17",
+      "phase": 4,
+      "title": "SOC และ log analysis",
+      "tools": "CSV, Python, Wazuh (optional)",
+      "reference": "https://documentation.wazuh.com/",
+      "steps": [
+        {
+          "title": "SOC workflow",
+          "content": "SOC รับ alert ตรวจสอบบริบท ประเมินความรุนแรง escalate ตาม playbook และเก็บหลักฐาน Alert ไม่ได้แปลว่า incident เสมอไป",
+          "question": "สิ่งแรกหลังได้รับ alert ที่เหมาะสมคืออะไร",
+          "options": [
+            "ตรวจสอบบริบทและหลักฐาน",
+            "ประกาศ breach ทันที",
+            "ลบ log"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ตรวจสอบบริบทและหลักฐาน — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Log normalization",
+          "content": "ปรับ timestamp timezone ชื่อ field และ event type ให้เทียบข้อมูลข้ามระบบได้ เก็บ raw log และ source เพื่อยืนยันย้อนกลับ",
+          "question": "ทำไมต้อง normalize timestamp",
+          "options": [
+            "เข้ารหัส password",
+            "สร้าง timeline ที่เทียบกันได้",
+            "ลดสิทธิ์ admin"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: สร้าง timeline ที่เทียบกันได้ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/auth.csv จัด timeline UTC แยก failure กับ success และเขียนเหตุผลว่าทำไมควรตรวจสอบ alice เพิ่มโดยไม่สรุปว่า account ถูกยึด",
+          "question": "alice มี success หลัง failure หรือไม่",
+          "options": [
+            "มี",
+            "ไม่มีข้อมูล alice",
+            "ไม่มี"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: มี — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS18",
+      "phase": 4,
+      "title": "SIEM และ detection engineering",
+      "tools": "Python, Sigma (optional)",
+      "reference": "https://sigmahq.io/",
+      "steps": [
+        {
+          "title": "Detection logic",
+          "content": "SIEM รวมและค้น log Rule ที่ดีมี data source เงื่อนไข threshold time window และ exclusions ที่ตรวจสอบได้ ต้องวัด false positive และ false negative",
+          "question": "false positive คืออะไร",
+          "options": [
+            "ไม่เก็บ log",
+            "แจ้งเตือนกิจกรรมปกติว่าเป็นภัย",
+            "พลาดภัยจริง"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: แจ้งเตือนกิจกรรมปกติว่าเป็นภัย — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Detection tuning",
+          "content": "เริ่มด้วย baseline และ test fixture แยก true positive กับ benign scenarios ใช้ time window ไม่ใช่นับทั้งประวัติโดยไม่สนใจช่วงเวลา",
+          "question": "rule นับ 3 ครั้งใน 5 นาทีควรตรวจอะไร",
+          "options": [
+            "จำนวนและ timestamp",
+            "เฉพาะ port",
+            "เฉพาะชื่อ user"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: จำนวนและ timestamp — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "รัน python labs/analyze.py detect ตรวจ rule ตัวอย่างที่นับ failure ต่อ user ในหน้าต่าง 5 นาที จากนั้นอธิบายว่าทำไม threshold 2 อาจ false positive (ค่าเริ่มต้นของ script คือ 2)",
+          "question": "rule ตัวอย่างแจ้งเตือน user ใด",
+          "options": [
+            "ไม่มีใคร",
+            "alice",
+            "bob"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: alice — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS19",
+      "phase": 4,
+      "title": "Network monitoring และ IDS",
+      "tools": "Wireshark, Zeek, Suricata (optional)",
+      "reference": "https://www.wireshark.org/docs/",
+      "steps": [
+        {
+          "title": "Network telemetry",
+          "content": "Flow record มี src dst port protocol และ byte count ส่วน packet capture อาจมี payload ที่ต้องปกป้อง TLS ทำให้ payload มักอ่านไม่ได้โดยไม่มีกลไกที่ได้รับอนุญาต",
+          "question": "ข้อมูลใดบอกปริมาณ traffic ได้",
+          "options": [
+            "Byte count",
+            "User role",
+            "Password hash"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Byte count — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "IDS กับ IPS",
+          "content": "IDS ตรวจและแจ้งเตือน IPS สามารถบล็อกได้ตาม deployment ต้อง tune rule เพื่อไม่กระทบ traffic ปกติ และไม่ควรใช้การบล็อกอัตโนมัติโดยไม่ประเมินผลกระทบ",
+          "question": "เครื่องมือที่เน้นตรวจและแจ้งเตือนคือ",
+          "options": [
+            "DHCP",
+            "DNS",
+            "IDS"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: IDS — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/network.csv คำนวณ byte count สูงสุดและแยก traffic ที่ต้องตรวจเพิ่มเติม หากมี Wireshark เปิด fixture labs/sample.pcap และใช้ display filter tcp เพื่อดู header จำลอง",
+          "question": "flow ใดมี byte count สูงสุด",
+          "options": [
+            "N3",
+            "N2",
+            "N1"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: N3 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS20",
+      "phase": 4,
+      "title": "Threat intelligence และ MITRE ATT&CK",
+      "tools": "ATT&CK website, text editor",
+      "reference": "https://attack.mitre.org/",
+      "steps": [
+        {
+          "title": "IOC และ TTP",
+          "content": "IOC เช่น domain hash หรือ IP เป็นข้อมูลบ่งชี้ที่อาจเปลี่ยนได้ TTP อธิบายพฤติกรรมและวิธีดำเนินการ ใช้บริบทและความเชื่อมั่นประกอบเสมอ",
+          "question": "ข้อใดเป็นตัวอย่าง IOC",
+          "options": [
+            "Business impact",
+            "Firewall policy",
+            "File hash"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: File hash — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "ATT&CK mapping",
+          "content": "MITRE ATT&CK จัดกลุ่มพฤติกรรมตาม tactic และ technique การ mapping ควรอิงหลักฐานและระบุ confidence ไม่ใช้ชื่อ technique เป็นหลักฐานยืนยันการโจมตี",
+          "question": "ควร mapping technique โดยอ้างอิงอะไร",
+          "options": [
+            "หลักฐานพฤติกรรม",
+            "ชื่อเครื่องอย่างเดียว",
+            "ความรู้สึก"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: หลักฐานพฤติกรรม — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/intel.csv แยก indicator และ behavior และเขียน confidence พร้อมข้อมูลที่ต้องเก็บเพิ่ม",
+          "question": "I2 เป็นข้อมูลประเภทใด",
+          "options": [
+            "IP address",
+            "File hash",
+            "Behavior"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: Behavior — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS21",
+      "phase": 5,
+      "title": "Incident response",
+      "tools": "NIST CSF, text editor",
+      "reference": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "steps": [
+        {
+          "title": "Incident handling",
+          "content": "เตรียมความพร้อม ตรวจพบ วิเคราะห์ ตอบสนอง และฟื้นฟู โดยเชื่อมกับการจัดการความเสี่ยง การกักกันต้องคำนึงถึงผลกระทบและเจ้าของระบบ",
+          "question": "ก่อนตัดระบบสำคัญควรพิจารณาอะไร",
+          "options": [
+            "ลบหลักฐานก่อน",
+            "ปิดทุกระบบเสมอ",
+            "ผลกระทบและผู้อนุมัติ"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ผลกระทบและผู้อนุมัติ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Communication และ evidence",
+          "content": "กำหนดบทบาท incident commander ผู้ประสานงานและผู้ดูแลหลักฐาน แยกข้อเท็จจริงจากสมมติฐานและบันทึกเวลา UTC",
+          "question": "รายงานควรแยกอะไร",
+          "options": [
+            "หลักฐานออกทั้งหมด",
+            "เวลาออกทั้งหมด",
+            "ข้อเท็จจริงกับสมมติฐาน"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ข้อเท็จจริงกับสมมติฐาน — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/incident.csv สร้าง timeline และเขียน containment proposal กับ recovery criteria ที่ไม่ทำลายหลักฐาน",
+          "question": "เหตุการณ์ใดเกิดก่อน",
+          "options": [
+            "E2",
+            "E1",
+            "E3"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: E1 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS22",
+      "phase": 5,
+      "title": "Digital forensics และ evidence",
+      "tools": "Python, sha256sum, Get-FileHash",
+      "reference": "https://www.nist.gov/digital-evidence",
+      "steps": [
+        {
+          "title": "Chain of custody",
+          "content": "บันทึกว่าใครรับหลักฐาน เมื่อใด จากไหน วิธีใด และส่งต่อให้ใคร คำนวณ hash ของหลักฐานเมื่อรับและตรวจซ้ำก่อนใช้ เก็บต้นฉบับและวิเคราะห์สำเนา",
+          "question": "ควรวิเคราะห์ไฟล์หลักฐานอย่างไร",
+          "options": [
+            "แก้ต้นฉบับ",
+            "ทำงานบนสำเนาที่ตรวจ hash แล้ว",
+            "ลบ metadata ต้นฉบับ"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ทำงานบนสำเนาที่ตรวจ hash แล้ว — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Timeline และ limitations",
+          "content": "Timestamp อาจคลาดเคลื่อนเพราะ timezone clock drift หรือ metadata ถูกเปลี่ยน จึงต้องเปรียบเทียบหลายแหล่งและระบุข้อจำกัด",
+          "question": "timestamp เพียงแหล่งเดียวพิสูจน์เหตุการณ์ได้เสมอหรือไม่",
+          "options": [
+            "ใช่",
+            "ใช่ถ้าเป็น UTC",
+            "ไม่"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ไม่ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "รัน python labs/analyze.py evidence ตรวจ hash ของ labs/incident.csv แล้วทำสำเนาและตรวจซ้ำด้วย Get-FileHash หรือ sha256sum จด hash ทั้งสอง",
+          "question": "ถ้าสำเนา byte-for-byte ถูกต้อง hash ควรเป็นอย่างไร",
+          "options": [
+            "ต่างกัน",
+            "ตรงกัน",
+            "ไม่มี hash"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: ตรงกัน — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS23",
+      "phase": 5,
+      "title": "Threat hunting",
+      "tools": "Python, CSV, ATT&CK",
+      "reference": "https://attack.mitre.org/",
+      "steps": [
+        {
+          "title": "Hypothesis driven hunting",
+          "content": "เริ่มจากสมมติฐานพฤติกรรม กำหนด data source และช่วงเวลา ค้นหา pattern จาก telemetry แล้วตรวจบริบทก่อนสรุป",
+          "question": "จุดเริ่มต้นของ hunt แบบ hypothesis-driven คืออะไร",
+          "options": [
+            "สมมติฐานที่ตรวจสอบได้",
+            "ลบข้อมูล",
+            "บล็อก IP ทั้งหมด"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: สมมติฐานที่ตรวจสอบได้ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Evidence and visibility gaps",
+          "content": "ผลไม่พบไม่ได้ยืนยันว่าไม่มีภัย อาจเกิดจาก log ไม่ครบหรือ query ไม่ครอบคลุม จด visibility gap และปรับ detection",
+          "question": "ไม่พบหลักฐานแปลว่าอะไร",
+          "options": [
+            "ยังไม่ยืนยันว่ามีหรือไม่มีภัย",
+            "ไม่มีภัยแน่นอน",
+            "ระบบปลอดภัย 100%"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ยังไม่ยืนยันว่ามีหรือไม่มีภัย — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/auth.csv และ labs/network.csv ตั้ง hypothesis เกี่ยวกับ login ผิดปกติ จดข้อมูลที่เชื่อมกันได้และข้อมูลที่ขาด โดยไม่อ้าง causation จากเวลาอย่างเดียว",
+          "question": "ข้อมูลใดช่วยเชื่อม login กับ host ได้ดีขึ้น",
+          "options": [
+            "สีหน้าจอ",
+            "ชื่อไฟล์อย่างเดียว",
+            "Host ID และ source IP ที่สอดคล้อง"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: Host ID และ source IP ที่สอดคล้อง — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS24",
+      "phase": 5,
+      "title": "Vulnerability management",
+      "tools": "CSV, CVE, CVSS, EPSS (reference)",
+      "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "steps": [
+        {
+          "title": "Prioritization",
+          "content": "CVE ระบุช่องโหว่ CVSS ประเมินความรุนแรงเชิงเทคนิค ส่วน EPSS ประมาณโอกาส exploitation ในกรอบของโมเดล ต้องรวม exposure และ criticality ก่อนจัดลำดับ",
+          "question": "คะแนน CVSS อย่างเดียวพอจัดลำดับหรือไม่",
+          "options": [
+            "ไม่",
+            "พอถ้าเกิน 5",
+            "พอเสมอ"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ไม่ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Remediation lifecycle",
+          "content": "ยืนยัน asset และ version กำหนดเจ้าของกับ SLA ทดสอบ patch ใน staging มี rollback และ retest หลังแก้ ถ้าแก้ไม่ได้ควรบันทึก compensating control",
+          "question": "หลัง patch ต้องทำอะไร",
+          "options": [
+            "ปิด ticket โดยไม่ตรวจ",
+            "Retest และอัปเดตสถานะ",
+            "ลบ asset inventory"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Retest และอัปเดตสถานะ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/vulns.csv จัดลำดับโดยให้ internet-facing ที่ confirmed และ exploited มีความเร่งด่วนสูง พร้อมเสนอ remediation",
+          "question": "รายการใดควรเร่งก่อนตามเงื่อนไขนี้",
+          "options": [
+            "V1",
+            "V2",
+            "V3"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: V2 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS25",
+      "phase": 6,
+      "title": "Cloud security และ shared responsibility",
+      "tools": "Text editor, cloud IAM policy",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "steps": [
+        {
+          "title": "Shared responsibility",
+          "content": "ผู้ให้บริการดูแลส่วน infrastructure ตามรูปแบบบริการ ส่วนลูกค้าดูแลข้อมูล identity และการตั้งค่าตามขอบเขตที่ตกลง IaaS PaaS SaaS มีการแบ่งความรับผิดชอบต่างกัน",
+          "question": "ใครต้องจัดการสิทธิ์บัญชีขององค์กรใน cloud โดยทั่วไป",
+          "options": [
+            "ไม่มีใคร",
+            "ลูกค้า",
+            "ISP"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ลูกค้า — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "IAM policy",
+          "content": "กำหนด action resource และ condition เฉพาะที่จำเป็น ระวัง wildcard และสิทธิ์เปลี่ยน policy เอง เปิด audit และทบทวน role",
+          "question": "policy ให้ action และ resource เป็น wildcard เพิ่มอะไร",
+          "options": [
+            "ความเสี่ยงสิทธิ์กว้างเกินไป",
+            "ความแม่นยำของเวลา",
+            "ความปลอดภัยเสมอ"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ความเสี่ยงสิทธิ์กว้างเกินไป — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/cloud-policy.json เปรียบเทียบ broad กับ scoped policy ระบุ action/resource ที่ควรจำกัด และเขียน policy mock ที่อ่านได้อย่างเดียว",
+          "question": "policy ใดจำกัดสิทธิ์มากกว่า",
+          "options": [
+            "ทั้งคู่เท่ากัน",
+            "broad",
+            "scoped"
+          ],
+          "answer": 2,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: scoped — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS26",
+      "phase": 6,
+      "title": "Container และ Kubernetes security",
+      "tools": "Docker, Kubernetes manifests (optional)",
+      "reference": "https://kubernetes.io/docs/concepts/security/",
+      "steps": [
+        {
+          "title": "Container controls",
+          "content": "ใช้ image จากแหล่งเชื่อถือได้ pin version หรือ digest scan dependency รันด้วย non-root ลด capabilities และไม่ mount Docker socket ถ้าไม่จำเป็น",
+          "question": "การรัน container เป็น non-root ช่วยอะไร",
+          "options": [
+            "แทน firewall ได้ทั้งหมด",
+            "ลดผลกระทบจากสิทธิ์เกินจำเป็น",
+            "รับประกันไม่มีช่องโหว่"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ลดผลกระทบจากสิทธิ์เกินจำเป็น — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Kubernetes policy",
+          "content": "RBAC จำกัดสิทธิ์ API NetworkPolicy จำกัด traffic เมื่อ CNI รองรับ Pod Security Standards ช่วยกำหนดข้อจำกัดด้าน privilege ไม่ควรใส่ secret จริงใน manifest",
+          "question": "NetworkPolicy ใช้ควบคุมอะไร",
+          "options": [
+            "Git history",
+            "Password hashing",
+            "Traffic ระหว่าง pod ตาม policy"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Traffic ระหว่าง pod ตาม policy — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/pod.yaml ซึ่งเป็นตัวอย่าง static ไม่ต้อง deploy ตรวจ privileged runAsNonRoot และ allowPrivilegeEscalation เขียน manifest ฉบับปรับปรุงในไฟล์แยก",
+          "question": "ค่า privileged ของตัวอย่างปัจจุบันคือ",
+          "options": [
+            "true",
+            "false",
+            "ไม่ได้กำหนด"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: true — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS27",
+      "phase": 6,
+      "title": "DevSecOps และ software supply chain",
+      "tools": "Git, Python, CI, SBOM",
+      "reference": "https://slsa.dev/",
+      "steps": [
+        {
+          "title": "Shift left",
+          "content": "เพิ่ม security checks ตั้งแต่ PR และ build เช่น SAST SCA secret scanning กับ unit tests ปรับ gate ตามความเสี่ยงและดู false positives ไม่ใช้ scanner แทน code review",
+          "question": "SCA มุ่งตรวจอะไร",
+          "options": [
+            "DNS cache",
+            "Dependency และช่องโหว่ที่เกี่ยวข้อง",
+            "ความเร็ว CPU"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Dependency และช่องโหว่ที่เกี่ยวข้อง — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Build provenance",
+          "content": "SBOM ระบุส่วนประกอบซอฟต์แวร์ ส่วน signature และ provenance ช่วยยืนยันที่มา จำกัดสิทธิ์ CI token และป้องกันการเปิดเผย secret ใน log",
+          "question": "SBOM ให้ข้อมูลหลักเกี่ยวกับอะไร",
+          "options": [
+            "รหัสผ่านผู้ใช้",
+            "ส่วนประกอบซอฟต์แวร์",
+            "ตำแหน่ง GPS"
+          ],
+          "answer": 1,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ส่วนประกอบซอฟต์แวร์ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/sbom.json และ labs/pipeline.json ระบุ dependency และ CI permission ที่กว้างเกินจำเป็น เขียน gate ที่ควรเพิ่มใน PR",
+          "question": "CI permission ที่ควรลดในตัวอย่างคือ",
+          "options": [
+            "none",
+            "write-all",
+            "contents:read"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: write-all — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS28",
+      "phase": 7,
+      "title": "Security architecture และ threat modeling",
+      "tools": "Text editor, diagram tool",
+      "reference": "https://owasp.org/www-community/Threat_Modeling",
+      "steps": [
+        {
+          "title": "Trust boundaries",
+          "content": "Data flow diagram แสดง process datastore external entity และการไหลของข้อมูล ระบุ trust boundary ที่สิทธิ์หรือความเชื่อถือเปลี่ยน ใช้ STRIDE เป็นกรอบตั้งคำถามกับองค์ประกอบ",
+          "question": "Spoofing ใน STRIDE เกี่ยวข้องกับอะไร",
+          "options": [
+            "การบีบอัดข้อมูล",
+            "ระบบล่มเท่านั้น",
+            "การปลอมตัวตน"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: การปลอมตัวตน — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Defense in depth",
+          "content": "ใช้หลาย control ที่เป็นอิสระเท่าที่ทำได้ เช่น identity segmentation monitoring backup แยก failure domain และทบทวน residual risk",
+          "question": "control หลายชั้นมีเป้าหมายอะไร",
+          "options": [
+            "เปิดทุก port",
+            "เลิก backup",
+            "ลดการพึ่ง control เดียว"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ลดการพึ่ง control เดียว — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "อ่าน labs/architecture.txt วาด DFD ระบุ trust boundary อย่างน้อย 2 จุด และ threat พร้อม mitigation อย่างน้อย 3 รายการ",
+          "question": "ข้อมูลจาก browser ข้าม boundary แรกไปที่ใด",
+          "options": [
+            "Web gateway",
+            "Admin laptop",
+            "Backup vault"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: Web gateway — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS29",
+      "phase": 7,
+      "title": "Purple Team และ detection validation",
+      "tools": "Python, ATT&CK, text editor",
+      "reference": "https://attack.mitre.org/",
+      "steps": [
+        {
+          "title": "Purple teaming",
+          "content": "ทีมประเมินและทีมป้องกันร่วมกำหนด behavior ที่อนุญาต วาง expected telemetry และตรวจว่าระบบตรวจจับได้จริง ใช้ข้อมูลจำลองก่อนทดลองใน cyber range",
+          "question": "เป้าหมายหลักของ Purple Team คืออะไร",
+          "options": [
+            "โจมตีระบบโดยไม่ขออนุญาต",
+            "ลบ alert",
+            "ยกระดับการป้องกันผ่าน feedback"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ยกระดับการป้องกันผ่าน feedback — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Detection coverage",
+          "content": "กำหนด test case positive negative และ missing telemetry วัด detection coverage ภายใต้เงื่อนไขที่ทดสอบ ไม่เหมารวมว่าครอบคลุมทุก behavior",
+          "question": "rule ที่ผ่าน positive test อย่างเดียวเพียงพอหรือไม่",
+          "options": [
+            "ไม่ ควรมี negative และ visibility tests",
+            "เพียงพอเสมอ",
+            "ไม่ต้องทดสอบ"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ไม่ ควรมี negative และ visibility tests — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "รัน python labs/analyze.py detect แล้วใช้ labs/validation.csv สรุป pass fail และ visibility gap เสนอ backlog ปรับปรุง",
+          "question": "case ใดเป็น visibility gap",
+          "options": [
+            "P3",
+            "P2",
+            "P1"
+          ],
+          "answer": 0,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: P3 — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS30",
+      "phase": 7,
+      "title": "GRC, privacy และ resilience",
+      "tools": "NIST CSF, spreadsheet",
+      "reference": "https://www.nist.gov/cyberframework",
+      "steps": [
+        {
+          "title": "Governance และ risk",
+          "content": "Governance กำหนดบทบาท ความรับผิดชอบ นโยบายและการยอมรับความเสี่ยง Compliance คือการสอดคล้องข้อกำหนด ไม่ได้แปลว่าความเสี่ยงหมดไป ต้องเก็บหลักฐานตามขอบเขต",
+          "question": "การผ่าน compliance หมายถึงไม่มีความเสี่ยงใช่หรือไม่",
+          "options": [
+            "ไม่",
+            "ใช่ถ้ามี audit",
+            "ใช่"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ไม่ — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "RTO และ RPO",
+          "content": "RTO คือเป้าหมายเวลาฟื้นบริการ RPO คือเป้าหมายช่วงข้อมูลที่ยอมสูญเสียได้ ต้องทดสอบ restore และ dependency จริง",
+          "question": "RPO 15 นาทีหมายถึงอะไร",
+          "options": [
+            "เก็บ backup เพียง 15 นาที",
+            "เวลาซ่อมไม่เกิน 15 นาที",
+            "เป้าหมายข้อมูลสูญหายไม่เกิน 15 นาที"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: เป้าหมายข้อมูลสูญหายไม่เกิน 15 นาที — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "เปิด labs/recovery.csv ประเมินระบบที่ restore time เกิน RTO และข้อมูลสูญหายเกิน RPO เขียนข้อเสนอแก้ไข",
+          "question": "ระบบใดไม่ผ่านทั้ง RTO และ RPO",
+          "options": [
+            "dns",
+            "billing",
+            "wiki"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: billing — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    },
+    {
+      "id": "CS31",
+      "phase": 7,
+      "title": "Capstone: Security assessment to incident response",
+      "tools": "Python, Git, text editor, ทุก fixture",
+      "reference": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center",
+      "steps": [
+        {
+          "title": "End-to-end assessment",
+          "content": "เริ่มจาก scope inventory risk register และ threat model ตรวจ finding จาก fixture ด้วยหลักฐาน จัดลำดับตามผลกระทบและเสนอ remediation กับ retest",
+          "question": "รายงานที่ดีควรมีอะไร",
+          "options": [
+            "เฉพาะคะแนน",
+            "เฉพาะ screenshot",
+            "Evidence impact remediation retest"
+          ],
+          "answer": 2,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: Evidence impact remediation retest — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Incident and portfolio",
+          "content": "เชื่อม detection กับ timeline และ response plan ระบุ assumption confidence gaps และ recovery criteria สรุป executive report แยกจาก technical report ไม่เผยข้อมูลจริงใน portfolio",
+          "question": "เมื่อหลักฐานไม่พอควรทำอย่างไร",
+          "options": [
+            "ระบุข้อจำกัดและสิ่งที่ต้องตรวจเพิ่ม",
+            "ยืนยันโดยไม่ตรวจ",
+            "แต่งหลักฐาน"
+          ],
+          "answer": 0,
+          "kind": "theory",
+          "explanation": "คำตอบที่ถูก: ระบุข้อจำกัดและสิ่งที่ต้องตรวจเพิ่ม — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        },
+        {
+          "title": "Hands-on Lab",
+          "content": "สร้าง portfolio ใน labs/work/ จาก fixture ทั้งหมด: scope, risk register, threat model, finding F1 พร้อม retest, detection validation, incident timeline, containment/recovery plan และ executive summary ใช้ rubric ใน labs/CAPSTONE.md",
+          "question": "หลักฐานที่ควรใช้ใน portfolio นี้คืออะไร",
+          "options": [
+            "password จริง",
+            "ข้อมูลจำลองและหลักฐานที่ได้รับอนุญาต",
+            "ข้อมูลลูกค้าจริง"
+          ],
+          "answer": 1,
+          "kind": "lab",
+          "explanation": "คำตอบที่ถูก: ข้อมูลจำลองและหลักฐานที่ได้รับอนุญาต — ทบทวนเนื้อหาและผลการทดลองด้านบนเพื่อเชื่อมโยงเหตุผล"
+        }
+      ]
+    }
+  ]
+}

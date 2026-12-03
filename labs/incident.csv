@@ -1,0 +1,4 @@
+id,time,source,observation
+E2,2026-01-01T10:03:00Z,auth,successful login after failures
+E1,2026-01-01T10:00:00Z,auth,first failure
+E3,2026-01-01T10:09:00Z,soc,analyst opened case

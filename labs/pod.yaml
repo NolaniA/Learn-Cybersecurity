@@ -1,0 +1,13 @@
+# Static review fixture; DO NOT deploy
+apiVersion: v1
+kind: Pod
+metadata:
+  name: training-review-only
+spec:
+  containers:
+    - name: sample
+      image: example.invalid/training:1
+      securityContext:
+        privileged: true
+        runAsNonRoot: false
+        allowPrivilegeEscalation: true

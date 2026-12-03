@@ -1,0 +1,4 @@
+TRAINING ONLY / owner: learner
+Allowed: local course server 127.0.0.1:8765; supplied synthetic files; isolated personal VM.
+Not allowed: production, third-party hosts, real credentials, destructive actions.
+Stop if unexpected real data appears or scope is unclear. Do not upload evidence containing real personal data.

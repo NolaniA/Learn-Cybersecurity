@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+labs/work/*
+!labs/work/.gitkeep
+progress*.json
+
+cybersecurity-portfolio.md

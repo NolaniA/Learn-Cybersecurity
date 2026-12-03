@@ -1,0 +1,4 @@
+id,observation,type
+I1,192.0.2.10,indicator
+I2,repeated login failures followed by success,behavior
+I3,synthetic file digest,indicator

@@ -1,0 +1,4 @@
+id,scenario,expected,observed
+P1,two failures in five minutes,alert,alert
+P2,one failure,no alert,no alert
+P3,no authentication logs,visibility gap,no telemetry

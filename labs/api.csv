@@ -1,0 +1,4 @@
+field,visible_to_normal_user,actual_returned
+id,yes,yes
+display_name,yes,yes
+internal_note,no,yes
